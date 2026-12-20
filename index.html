@@ -1,129 +1,256 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AimStore – Télécharger le launcher</title>
-<link rel="icon" href="AimStore_Logo.png">
-<style>
-  /* ===== COULEURS : remplace ces valeurs par celles de ton launcher ===== */
-  :root {
-    --bg: #0e1220;
-    --surface: #171c2e;
-    --accent: #6c63ff;
-    --accent-hover: #8179ff;
-    --text: #e8eaf6;
-    --muted: #8a90b0;
-    --radius: 14px;
-  }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AimStore - Launcher de jeux</title>
+  <meta name="description" content="Découvre, installe et lance tes meilleurs jeux depuis un seul launcher.">
+  <link rel="icon" href="logo.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+      color: #fff;
+      background: linear-gradient(180deg, #080811 0%, #121226 100%) fixed;
+    }
+    a { color: inherit; text-decoration: none; }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* ---- Barre du haut ---- */
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
+    .brand img { width: 26px; height: auto; }
+    .links { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+    .links a.txt { color: #c8c8de; transition: color 0.15s; }
+    .links a.txt:hover { color: #fff; }
 
-  html, body { height: 100%; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #6366f1;
+      color: #fff;
+      font-weight: 700;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.35);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn:hover { background: #7376f5; transform: translateY(-1px); }
+    .btn svg { width: 20px; height: 20px; fill: currentColor; }
+    .btn-sm { padding: 11px 24px; font-size: 15px; }
+    .btn-lg { padding: 16px 36px; font-size: 17px; min-width: 230px; }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 36px;
+      min-width: 230px;
+      font-size: 17px;
+      font-weight: 600;
+      border-radius: 14px;
+      background: #121226;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-ghost:hover { background: #1a1a33; border-color: rgba(255, 255, 255, 0.2); }
 
-  body {
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(108, 99, 255, .22), transparent 60%),
-      var(--bg);
-    color: var(--text);
-    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    text-align: center;
-  }
+    /* ---- Haut de page ---- */
+    .hero { text-align: center; padding: 40px 24px 20px; }
+    .hero .logo { width: 120px; height: auto; margin-bottom: 18px; }
+    .hero .name { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .hero h1 { font-size: 64px; font-weight: 800; letter-spacing: -1px; margin-bottom: 22px; }
+    .hero .sub { font-size: 17px; color: #a8a8c4; max-width: 520px; margin: 0 auto 34px; line-height: 1.6; }
+    .actions { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+    .meta { margin-top: 16px; font-size: 13px; color: #8a8aa8; }
 
-  main { max-width: 460px; width: 100%; }
+    /* ---- Capture du launcher ---- */
+    .shot {
+      max-width: 1100px;
+      margin: 70px auto 0;
+      padding: 0 24px;
+    }
+    .shot img {
+      width: 100%;
+      display: block;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    }
 
-  .logo {
-    width: 88px;
-    height: 88px;
-    border-radius: 22px;
-    margin: 0 auto 20px;
-    background: var(--surface);
-    object-fit: contain;
-    padding: 10px;
-    box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 12px 40px rgba(108, 99, 255, .25);
-  }
+    /* ---- Fonctions ---- */
+    section { max-width: 1200px; margin: 0 auto; padding: 120px 28px 0; }
+    section h2 { font-size: 44px; font-weight: 700; letter-spacing: -0.5px; }
+    section .lead { font-size: 16px; color: #a8a8c4; margin: 8px 0 36px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card {
+      background: #121226;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 34px 32px 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .card svg { width: 46px; height: 46px; fill: #fff; margin-bottom: 20px; }
+    .card h3 { font-size: 26px; font-weight: 700; margin-bottom: 14px; }
+    .card p { font-size: 15px; color: #b8b8d0; line-height: 1.6; }
 
-  h1 {
-    font-size: 2.4rem;
-    font-weight: 700;
-    letter-spacing: -.02em;
-    margin-bottom: 10px;
-  }
+    /* ---- FAQ ---- */
+    .faq { display: flex; flex-direction: column; gap: 14px; }
+    .faq details {
+      background: #121226;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 18px 22px;
+    }
+    .faq summary { cursor: pointer; font-size: 16px; font-weight: 600; list-style: none; }
+    .faq summary::after { content: '+'; float: right; color: #8a8aa8; }
+    .faq details[open] summary::after { content: '−'; }
+    .faq details p { margin-top: 12px; font-size: 15px; color: #b8b8d0; line-height: 1.6; }
+    .faq b { color: #fff; }
 
-  .tagline {
-    color: var(--muted);
-    font-size: 1.05rem;
-    line-height: 1.5;
-    margin-bottom: 32px;
-  }
+    footer { text-align: center; font-size: 13px; color: #6a6a88; padding: 80px 20px 30px; }
 
-  .download {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    font-size: 1.15rem;
-    font-weight: 600;
-    text-decoration: none;
-    padding: 16px 40px;
-    border-radius: var(--radius);
-    box-shadow: 0 10px 30px rgba(108, 99, 255, .4);
-    transition: background .15s, transform .15s;
-  }
-  .download:hover { background: var(--accent-hover); transform: translateY(-2px); }
-  .download:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-
-  .info {
-    color: var(--muted);
-    font-size: .9rem;
-    margin-top: 16px;
-  }
-
-  .note {
-    background: var(--surface);
-    border-radius: var(--radius);
-    color: var(--muted);
-    font-size: .85rem;
-    line-height: 1.5;
-    margin-top: 36px;
-    padding: 14px 18px;
-    text-align: left;
-  }
-
-  .discord {
-    display: inline-block;
-    color: var(--text);
-    font-size: .95rem;
-    margin-top: 28px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .download { transition: none; }
-    .download:hover { transform: none; }
-  }
-</style>
+    @media (max-width: 860px) {
+      .cards { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 46px; }
+      section h2 { font-size: 34px; }
+      .links { gap: 16px; }
+    }
+    @media (max-width: 520px) {
+      .links a.txt { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <img class="logo" src="AimStore_Logo.png" alt="" onerror="this.style.display='none'">
-    <h1>AimStore</h1>
-    <p class="tagline">Le launcher de jeux simple et stable pour Windows.</p>
+  <nav>
+    <a class="brand" href="#"><img src="logo.png" alt="">AimStore</a>
+    <div class="links">
+      <a class="txt" href="https://discord.gg/x6RsffwJd6" target="_blank" rel="noopener" data-fr="Support" data-en="Support">Support</a>
+      <a class="txt" href="#faq" data-fr="FAQ" data-en="FAQ">FAQ</a>
+      <a class="btn btn-sm dl" href="#" data-fr="Télécharger" data-en="Download">Télécharger</a>
+    </div>
+  </nav>
 
-    <a class="download" href="https://github.com/Montrase/aimstore-download/releases/latest/download/AimStore-Setup.exe">
-      Télécharger pour Windows
-    </a>
-
-    <p class="info">Gratuit. Windows 10 et 11.</p>
-
-    <p class="note">
-      Windows peut afficher « Windows a protégé votre ordinateur » au premier lancement.
-      Clique sur « Informations complémentaires », puis sur « Exécuter quand même ».
+  <div class="hero">
+    <img class="logo" src="logo.png" alt="AimStore">
+    <div class="name">AimStore</div>
+    <h1 data-fr="Télécharger" data-en="Download">Télécharger</h1>
+    <p class="sub" data-fr="Découvre, installe et lance tes meilleurs jeux depuis un seul launcher. Un large catalogue, une bibliothèque de jeux gratuits."
+       data-en="Discover, install and launch your favorite games from a single launcher. A large catalog, a library of free games.">
+      Découvre, installe et lance tes meilleurs jeux depuis un seul launcher. Un large catalogue, une bibliothèque de jeux gratuits.
     </p>
+    <div class="actions">
+      <a class="btn btn-lg dl" href="#">
+        <svg viewBox="0 0 24 24"><path d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17V3zM5 19h14v2H5z"/></svg>
+        <span data-fr="Télécharger" data-en="Download">Télécharger</span>
+      </a>
+      <a class="btn-ghost" href="https://discord.gg/x6RsffwJd6" target="_blank" rel="noopener" data-fr="Rejoindre la communauté" data-en="Join the community">Rejoindre la communauté</a>
+    </div>
+    <div class="meta"><span id="ver"></span><span data-fr="Gratuit · Windows 10/11 x64" data-en="Free · Windows 10/11 x64">Gratuit · Windows 10/11 x64</span></div>
+  </div>
 
-    <a class="discord" href="https://discord.gg/FdsqHxRfQ">Rejoindre le Discord</a>
-  </main>
+  <div class="shot">
+    <img src="apercu-launcher.jpg" alt="Le launcher AimStore">
+  </div>
+
+  <section>
+    <h2 data-fr="Pensé pour être précis." data-en="Built to be precise.">Pensé pour être précis.</h2>
+    <p class="lead" data-fr="L'essentiel pour un launcher" data-en="Everything a launcher needs">L'essentiel pour un launcher</p>
+    <div class="cards">
+      <div class="card">
+        <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>
+        <h3 data-fr="Vaste catalogue" data-en="Huge catalog">Vaste catalogue</h3>
+        <p data-fr="Parcours un catalogue de nombreux jeux gratuits."
+           data-en="Browse a catalog of many free games.">Parcours un catalogue de nombreux jeux gratuits.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24"><path d="M7 6h10a5 5 0 0 1 0 10c-1.3 0-2.2-.6-3-1.5h-4C9.2 15.4 8.3 16 7 16A5 5 0 0 1 7 6zm-1 3v1.5H4.5v1H6V13h1v-1.5h1.5v-1H7V9zm9.5 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm2-1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
+        <h3>AIM Collection</h3>
+        <p data-fr="Retrouve tous les jeux que tu as déjà obtenus, et réinstalle-les même s'ils ne sont plus dans le catalogue."
+           data-en="Find every game you have already obtained, and reinstall them even if they are no longer in the catalog.">Retrouve tous les jeux que tu as déjà obtenus, et réinstalle-les même s'ils ne sont plus dans le catalogue.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24"><path d="M2.8 4.2 4.2 2.8l17 17-1.4 1.4-3.2-3.2A10.6 10.6 0 0 1 12 19C7 19 3 15.5 1.5 12c.7-1.6 1.9-3.3 3.5-4.6zM12 5c5 0 9 3.5 10.5 7-.6 1.4-1.6 2.9-3 4.1l-3.1-3.1A4.5 4.5 0 0 0 11 7.6L8.9 5.5A11 11 0 0 1 12 5zm-3.9 5.5A4 4 0 0 0 13.5 16z"/></svg>
+        <h3 data-fr="Masquer" data-en="Hide">Masquer</h3>
+        <p data-fr="Masque et réaffiche les jeux de ta bibliothèque."
+           data-en="Hide and show games in your library.">Masque et réaffiche les jeux de ta bibliothèque.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <p class="lead" data-fr="Les questions les plus fréquentes" data-en="Frequently asked questions">Les questions les plus fréquentes</p>
+    <div class="faq">
+      <details>
+        <summary data-fr="Qu&#x27;est-ce qu&#x27;AimStore exactement ?" data-en="What exactly is AimStore?">Qu&#x27;est-ce qu&#x27;AimStore exactement ?</summary>
+        <div data-fr="&lt;p&gt;AimStore est un launcher de jeux moderne et léger pour Windows. Il présente un catalogue de jeux (fiches détaillées, bannières, logos), gère votre bibliothèque et intègre un moteur de téléchargement pair-à-pair (WebTorrent) pour installer les jeux directement depuis une seule interface, sans client torrent externe.&lt;/p&gt;" data-en="&lt;p&gt;AimStore is a modern, lightweight game launcher for Windows. It presents a catalog of games (detailed pages, banners, logos), manages your library and includes a peer-to-peer (WebTorrent) download engine to install games directly from a single interface, with no external torrent client.&lt;/p&gt;"><p>AimStore est un launcher de jeux moderne et léger pour Windows. Il présente un catalogue de jeux (fiches détaillées, bannières, logos), gère votre bibliothèque et intègre un moteur de téléchargement pair-à-pair (WebTorrent) pour installer les jeux directement depuis une seule interface, sans client torrent externe.</p></div>
+      </details>
+      <details>
+        <summary data-fr="Comment fonctionnent les téléchargements sur AimStore ?" data-en="How do downloads work on AimStore?">Comment fonctionnent les téléchargements sur AimStore ?</summary>
+        <div data-fr="&lt;p&gt;Lorsque vous cliquez sur « Obtenir », le launcher demande au serveur d&amp;#x27;AimStore le lien Magnet du jeu (avec votre session), puis vous connecte à d&amp;#x27;autres utilisateurs qui partagent les fichiers. La vitesse dépend du nombre de sources actives (seeders) et de votre connexion Internet.&lt;/p&gt;" data-en="&lt;p&gt;When you click &amp;quot;Get&amp;quot;, the launcher asks AimStore&amp;#x27;s server for the game&amp;#x27;s Magnet link (with your session), then connects you to other users who share the game&amp;#x27;s files. Speed depends on the number of active sources (seeders) and on your Internet connection.&lt;/p&gt;"><p>Lorsque vous cliquez sur « Obtenir », le launcher demande au serveur d&#x27;AimStore le lien Magnet du jeu (avec votre session), puis vous connecte à d&#x27;autres utilisateurs qui partagent les fichiers. La vitesse dépend du nombre de sources actives (seeders) et de votre connexion Internet.</p></div>
+      </details>
+      <details>
+        <summary data-fr="AimStore héberge-t-il les jeux sur ses serveurs ?" data-en="Does AimStore host the games on its servers?">AimStore héberge-t-il les jeux sur ses serveurs ?</summary>
+        <div data-fr="&lt;p&gt;Non. AimStore ne stocke aucun fichier de jeu : les fichiers viennent d&amp;#x27;autres utilisateurs du réseau BitTorrent. AimStore gère le catalogue et fournit les liens Magnet.&lt;/p&gt;" data-en="&lt;p&gt;No. AimStore stores no game file: files come from other users of the BitTorrent network. AimStore manages the catalog and provides the Magnet links.&lt;/p&gt;"><p>Non. AimStore ne stocke aucun fichier de jeu : les fichiers viennent d&#x27;autres utilisateurs du réseau BitTorrent. AimStore gère le catalogue et fournit les liens Magnet.</p></div>
+      </details>
+      <details>
+        <summary data-fr="Qu&#x27;est-ce que l&#x27;AimStore Collection ?" data-en="What is the AimStore Collection?">Qu&#x27;est-ce que l&#x27;AimStore Collection ?</summary>
+        <div data-fr="&lt;p&gt;C&amp;#x27;est l&amp;#x27;historique, enregistré sur votre ordinateur, des jeux que vous avez obtenus. Elle conserve leur fiche et leur dernier lien connu pour que vous puissiez les réinstaller, même si un jeu a été retiré du catalogue. Un jeu retiré du catalogue reste donc réinstallable depuis votre collection si vous l&amp;#x27;aviez déjà obtenu et si des utilisateurs le partagent encore sur le réseau. Si un jeu n&amp;#x27;a pas de lien enregistré, le launcher affiche que le jeu n&amp;#x27;est pas disponible au téléchargement.&lt;/p&gt;" data-en="&lt;p&gt;It is the history, stored on your computer, of the games you have obtained. It keeps their entry and last known link so that you can reinstall them, even if a game has been removed from the catalog. A game removed from the catalog therefore remains reinstallable from your collection if you had already obtained it and if users are still sharing it on the network. If a game has no saved link, the launcher shows that the game is not available for download.&lt;/p&gt;"><p>C&#x27;est l&#x27;historique, enregistré sur votre ordinateur, des jeux que vous avez obtenus. Elle conserve leur fiche et leur dernier lien connu pour que vous puissiez les réinstaller, même si un jeu a été retiré du catalogue. Un jeu retiré du catalogue reste donc réinstallable depuis votre collection si vous l&#x27;aviez déjà obtenu et si des utilisateurs le partagent encore sur le réseau. Si un jeu n&#x27;a pas de lien enregistré, le launcher affiche que le jeu n&#x27;est pas disponible au téléchargement.</p></div>
+      </details>
+      <details>
+        <summary data-fr="Le téléchargement est bloqué à 0 % ou très lent, pourquoi ?" data-en="The download is stuck at 0% or very slow, why?">Le téléchargement est bloqué à 0 % ou très lent, pourquoi ?</summary>
+        <div data-fr="&lt;p&gt;Cela signifie généralement qu&amp;#x27;il n&amp;#x27;y a pas assez de « seeders » connectés à cet instant, ou que votre pare-feu Windows ou votre antivirus bloque les connexions de WebTorrent. Autorisez AimStore dans le Pare-feu Windows Defender. Après une pause, la reprise peut prendre un peu de temps : le launcher affiche alors « Reprise... ».&lt;/p&gt;" data-en="&lt;p&gt;This usually means there are not enough seeders connected at that moment, or that your Windows firewall or antivirus is blocking WebTorrent&amp;#x27;s connections. Allow AimStore in the Windows Defender Firewall. After a pause, resuming can take a little while: the launcher then shows &amp;quot;Resuming...&amp;quot;.&lt;/p&gt;"><p>Cela signifie généralement qu&#x27;il n&#x27;y a pas assez de « seeders » connectés à cet instant, ou que votre pare-feu Windows ou votre antivirus bloque les connexions de WebTorrent. Autorisez AimStore dans le Pare-feu Windows Defender. Après une pause, la reprise peut prendre un peu de temps : le launcher affiche alors « Reprise... ».</p></div>
+      </details>
+      <details>
+        <summary data-fr="Le launcher affiche « Vous êtes hors ligne » alors que ma connexion marche, pourquoi ?" data-en="The launcher shows &quot;You are offline&quot; although my connection works, why?">Le launcher affiche « Vous êtes hors ligne » alors que ma connexion marche, pourquoi ?</summary>
+        <div data-fr="&lt;p&gt;Certains réseaux (partage de connexion mobile, DNS personnalisés ou bloqués) empêchent de joindre le serveur d&amp;#x27;AimStore. Le launcher essaie alors un autre moyen de résolution (DNS sécurisé) et vérifie la connexion avant d&amp;#x27;afficher ce message. Si le problème continue, essayez un autre réseau ou un VPN.&lt;/p&gt;" data-en="&lt;p&gt;Some networks (mobile hotspot, custom or blocked DNS) prevent AimStore&amp;#x27;s server from being reached. The launcher then tries another way of resolving the name (secure DNS) and checks the connection before showing this message. If the problem continues, try another network or a VPN.&lt;/p&gt;"><p>Certains réseaux (partage de connexion mobile, DNS personnalisés ou bloqués) empêchent de joindre le serveur d&#x27;AimStore. Le launcher essaie alors un autre moyen de résolution (DNS sécurisé) et vérifie la connexion avant d&#x27;afficher ce message. Si le problème continue, essayez un autre réseau ou un VPN.</p></div>
+      </details>
+      <details>
+        <summary data-fr="Mon antivirus détecte une alerte lors de l&#x27;installation d&#x27;un jeu, est-ce normal ?" data-en="My antivirus flags an alert when installing a game, is that normal?">Mon antivirus détecte une alerte lors de l&#x27;installation d&#x27;un jeu, est-ce normal ?</summary>
+        <div data-fr="&lt;p&gt;Les logiciels de sécurité réagissent parfois aux applications P2P ou aux exécutables non signés numériquement par de grands éditeurs. Le launcher lui-même ne contient pas de code malveillant, mais les jeux transitent par un réseau public décentralisé : gardez votre protection Windows active et n&amp;#x27;installez que des jeux dont vous avez le droit d&amp;#x27;utiliser le contenu.&lt;/p&gt;" data-en="&lt;p&gt;Security software sometimes reacts to P2P applications or to executables not digitally signed by large publishers. The launcher itself contains no malicious code, but games travel over a public, decentralized network: keep your Windows protection active and only install games whose content you have the right to use.&lt;/p&gt;"><p>Les logiciels de sécurité réagissent parfois aux applications P2P ou aux exécutables non signés numériquement par de grands éditeurs. Le launcher lui-même ne contient pas de code malveillant, mais les jeux transitent par un réseau public décentralisé : gardez votre protection Windows active et n&#x27;installez que des jeux dont vous avez le droit d&#x27;utiliser le contenu.</p></div>
+      </details>
+      <details>
+        <summary data-fr="Comment désinstaller un jeu ou le launcher ?" data-en="How do I uninstall a game or the launcher?">Comment désinstaller un jeu ou le launcher ?</summary>
+        <div data-fr="&lt;p&gt;Un jeu se désinstalle depuis votre bibliothèque ; il reste alors dans votre AimStore Collection pour une éventuelle réinstallation. Pour effacer toutes les données locales du launcher, supprimez le dossier « AimStore » dans AppData après avoir désinstallé l&amp;#x27;application.&lt;/p&gt;" data-en="&lt;p&gt;A game is uninstalled from your library; it then stays in your AimStore Collection for a possible reinstall. To erase all of the launcher&amp;#x27;s local data, delete the &amp;quot;AimStore&amp;quot; folder in AppData after uninstalling the application.&lt;/p&gt;"><p>Un jeu se désinstalle depuis votre bibliothèque ; il reste alors dans votre AimStore Collection pour une éventuelle réinstallation. Pour effacer toutes les données locales du launcher, supprimez le dossier « AimStore » dans AppData après avoir désinstallé l&#x27;application.</p></div>
+      </details>
+      <details>
+        <summary data-fr="Comment demander le retrait d&#x27;un jeu ?" data-en="How do I request the removal of a game?">Comment demander le retrait d&#x27;un jeu ?</summary>
+        <div data-fr="&lt;p&gt;Si vous êtes ayant droit, écrivez à Aimassist.app@gmail.com en précisant l&amp;#x27;œuvre concernée : voir les Mentions Légales, article 7.&lt;/p&gt;" data-en="&lt;p&gt;If you are a rights holder, write to Aimassist.app@gmail.com specifying the work concerned: see the Legal Notice, article 7.&lt;/p&gt;"><p>Si vous êtes ayant droit, écrivez à Aimassist.app@gmail.com en précisant l&#x27;œuvre concernée : voir les Mentions Légales, article 7.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <footer>© 2026 Montrase. <span data-fr="Tous droits réservés." data-en="All rights reserved.">Tous droits réservés.</span></footer>
+
+  <script>
+    // Toujours la dernière version publiée sur GitHub
+    var DL = 'https://github.com/Montrase/aimstore-download/releases/latest/download/AimStore-Setup.exe';
+    document.querySelectorAll('a.dl').forEach(function (a) { a.href = DL; });
+
+    // Anglais si le navigateur n'est pas en français
+    var fr = /^fr/i.test(navigator.language || '');
+    if (!fr) {
+      document.documentElement.lang = 'en';
+      document.title = 'AimStore - Game launcher';
+      document.querySelectorAll('[data-en]').forEach(function (el) { el.innerHTML = el.getAttribute('data-en'); });
+    }
+
+    // Numéro de la dernière version (si GitHub répond)
+    fetch('https://api.github.com/repos/Montrase/aimstore-download/releases/latest')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d && d.tag_name) document.getElementById('ver').textContent = 'Version ' + String(d.tag_name).replace(/^v/i, '') + ' · ';
+      })
+      .catch(function () {});
+  </script>
 </body>
 </html>
